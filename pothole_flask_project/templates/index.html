@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pothole Detection AI</title>
+</head>
+
+<body style="text-align:center; font-family:Arial;">
+
+<h1>🚧 Pothole Detection System</h1>
+
+<hr>
+
+<!-- ================= STATIC DETECTED IMAGES ================= -->
+<h2>📸 Detected Images</h2>
+
+{% for img in images %}
+    <div style="margin:20px; display:inline-block;">
+
+        <!-- IMAGE -->
+        <img src="{{ url_for('static', filename=img) }}" width="400">
+
+        <!-- LABEL -->
+        <h3 style="color:red;">🚧 Pothole Detected</h3>
+
+    </div>
+{% endfor %}
+
+<hr>
+
+<!-- ================= LIVE CAMERA ================= -->
+<h2>📷 Live Camera Detection</h2>
+
+<img src="{{ url_for('camera_feed') }}" width="600">
+
+</body>
+</html>
+</html>
